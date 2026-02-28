@@ -1,0 +1,25 @@
+{
+  "plugins": {
+    "omo": {
+      "name": "oh-my-opencode",
+      "dir": "plugins/oh-my-opencode",
+      "repo": "https://github.com/code-yeongyu/oh-my-opencode.git",
+      "entry": "index.js",
+      "mode": "source"
+    },
+    "qwen-oauth-gd": {
+      "name": "opencode-qwencode-auth",
+      "dir": "plugins/opencode-qwencode-auth",
+      "repo": "https://github.com/gustavodiasdev/opencode-qwencode-auth.git",
+      "entry": "index.js",
+      "mode": "source"
+    },
+    "qwen-oauth-fox": {
+      "name": "opencode-qwen-auth",
+      "dir": "plugins/opencode-qwen-auth",
+      "repo": "https://github.com/foxswat/opencode-qwen-auth.git",
+      "entry": "index.js",
+      "mode": "source"
+    }
+  }
+}

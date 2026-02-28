@@ -1,0 +1,11 @@
+.work/
+staging/
+packing/
+packaging/
+
+# per-plugin fetched/build data
+plugins/*/repo/
+plugins/*/debug/
+
+# local scratch
+*.log
