@@ -125,6 +125,7 @@ PY
 	out_pkg="$out_root/data/data/com.termux/files/usr/lib/opencode/plugins/$name"
 	rm -rf "$out_root"
 	mkdir -p "$out_pkg" "$out_root/DEBIAN"
+	chmod 755 "$out_root" "$out_root/DEBIAN"
 	cp -a "$STAGING/$name/." "$out_pkg/"
 
 	cat >"$out_root/DEBIAN/control" <<EOF
