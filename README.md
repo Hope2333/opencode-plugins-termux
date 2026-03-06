@@ -19,31 +19,37 @@ This project packages plugins separately from core `opencode-termux` to improve 
 make list
 make all PLUGIN=omo MODE=source
 make all PLUGIN=qwen-oauth-gd MODE=source
+make all PLUGIN=opencode-qwen-auth MODE=source
+make all PLUGIN=example MODE=source
 ```
 
 ## Per-plugin subdirectories (build/debug)
 
-Each plugin has its own workspace under `plugins/`:
+Each plugin has its own independent packaging subproject under `plugins/`:
 
 - `plugins/oh-my-opencode/`
 - `plugins/opencode-qwencode-auth/`
 - `plugins/opencode-qwen-auth/`
+- `plugins/example/` (template)
 
-Builder behavior:
+Router behavior:
 
-- clones upstream into `<plugin-dir>/repo/`
-- stages snapshot into `<plugin-dir>/debug/staged/`
-- copies latest built artifacts into `<plugin-dir>/debug/`
+- top-level Makefile only delegates into each plugin subproject
+- each plugin subproject owns fetch/build/stage/package steps
+
+Legacy note:
+
+- `tools/plugin-builder.sh` remains for reference, but the router flow is now preferred.
 
 Artifacts:
 
-- `packing/deb/*.deb`
-- `packing/pacman/*.pkg.tar.*`
+- `plugins/<name>/packing/deb/*.deb`
+- `plugins/<name>/packing/pacman/*.pkg.tar.*`
 
-Builder temp/work dirs are ephemeral by default:
+Subproject temp/work dirs are ephemeral by default:
 
-- `.work/`
-- `staging/`
+- `<plugin>/ .work/`
+- `<plugin>/packing/`
 
 Set `KEEP_STAGING=1` only for debugging sessions.
 
