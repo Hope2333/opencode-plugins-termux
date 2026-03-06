@@ -81,6 +81,11 @@ stage_plugin() {
 		tar -xf -
 	)
 
+	# Avoid file-plugin name resolving to "dist"; mirror dist entry at repo root.
+	if [[ -f "$STAGING/$name/dist/$entry" && ! -f "$STAGING/$name/$entry" ]]; then
+		cp -f "$STAGING/$name/dist/$entry" "$STAGING/$name/$entry"
+	fi
+
 	if [[ -n "$pdir" ]]; then
 		mkdir -p "$ROOT/$pdir/debug"
 		cp -a "$STAGING/$name/." "$ROOT/$pdir/debug/staged" 2>/dev/null || true
