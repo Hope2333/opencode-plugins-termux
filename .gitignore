@@ -6,6 +6,26 @@ packaging/
 # per-plugin fetched/build data
 plugins/*/repo/
 plugins/*/debug/
+plugins/*/.work/
+plugins/*/packing/
+
+# keep per-plugin packaging sources tracked
+!plugins/*/packaging/
+!plugins/*/packaging/**
+
+# ignore per-plugin packaging outputs
+plugins/*/packaging/deb/work/
+plugins/*/packaging/pacman/pkg/
+plugins/*/packaging/pacman/src/
+plugins/*/packaging/pacman/*.pkg.tar.*
+
+# allow example repo template to be tracked
+!plugins/example/repo/
+!plugins/example/repo/**
+plugins/example/repo/node_modules/
+plugins/example/repo/package-lock.json
+plugins/example/repo/bun.lock
+plugins/example/repo/bun.lockb
 
 # local scratch
 *.log
