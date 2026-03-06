@@ -1,4 +1,4 @@
-SHELL := /bin/bash
+SHELL := /data/data/com.termux/files/usr/bin/bash
 .DEFAULT_GOAL := help
 
 PLUGIN ?= omo
@@ -8,59 +8,63 @@ ODIR ?=
 MIX ?= 0
 
 ROOT := $(CURDIR)
-TOOLS := $(ROOT)/tools
-OUT_ROOT := $(if $(ODIR),$(ODIR),$(ROOT)/packing)
-DEB_SRC_DIR := $(if $(OPL_DEB_DIR),$(OPL_DEB_DIR),$(ROOT)/packaging/deb)
-PAC_SRC_DIR := $(if $(OPL_PAC_DIR),$(OPL_PAC_DIR),$(ROOT)/packaging/pacman)
+PLUGINS_DIR := $(ROOT)/plugins
 
-.PHONY: help fetch stage deb pacman all matrix clean list
+PLUGIN_DIR := $(shell tools/resolve-plugin-dir.sh "$(PLUGIN)" "$(ROOT)")
+
+PLUGIN_DIRS := $(shell tools/list-plugin-dirs.sh "$(ROOT)")
+
+.PHONY: help list fetch build stage deb pacman all batch clean
 
 help:
-	@echo "opencode-plugins-termux builder"
+	@echo "opencode-plugins-termux router"
 	@echo
 	@echo "Targets:"
 	@echo "  make list"
-	@echo "  make fetch PLUGIN=omo"
 	@echo "  make all PLUGIN=omo MODE=source"
-	@echo "  make all PLUGIN=qwen-oauth-gd MODE=source"
-	@echo "  make all PLUGIN=qwen-oauth-fox MODE=source"
+	@echo "  make deb PLUGIN=opencode-qwencode-auth"
+	@echo "  make pacman PLUGIN=opencode-qwen-auth"
+	@echo "  make batch"
 	@echo
 	@echo "Vars:"
-	@echo "  PLUGIN: omo | qwen-oauth-gd | qwen-oauth-fox"
+	@echo "  PLUGIN: key in plugins.json (omo/qwen-oauth-*) or plugins/<dir>"
 	@echo "  MODE: source (default)"
 	@echo "  ODIR: output directory override"
 	@echo "  MIX=1: flatten artifacts"
 
 list:
-	@bash $(TOOLS)/plugin-builder.sh list
+	@tools/list-plugins.sh "$(ROOT)"
 
 fetch:
-	@bash $(TOOLS)/plugin-builder.sh fetch $(PLUGIN)
+	@if [ -z "$(PLUGIN_DIR)" ]; then echo "unknown plugin: $(PLUGIN)" >&2; exit 1; fi
+	@$(MAKE) -C "$(PLUGIN_DIR)" fetch
+
+build:
+	@if [ -z "$(PLUGIN_DIR)" ]; then echo "unknown plugin: $(PLUGIN)" >&2; exit 1; fi
+	@$(MAKE) -C "$(PLUGIN_DIR)" build
 
 stage:
-	@bash $(TOOLS)/plugin-builder.sh stage $(PLUGIN) $(MODE)
+	@if [ -z "$(PLUGIN_DIR)" ]; then echo "unknown plugin: $(PLUGIN)" >&2; exit 1; fi
+	@$(MAKE) -C "$(PLUGIN_DIR)" stage MODE="$(MODE)"
 
 deb:
-	@bash $(TOOLS)/plugin-builder.sh package-deb $(PLUGIN) "$(PACKAGER_NAME)"
-	@if [ "$(MIX)" = "1" ]; then \
-		mkdir -p "$(OUT_ROOT)" && cp -f "$(DEB_SRC_DIR)"/*.deb "$(OUT_ROOT)/" 2>/dev/null || true; \
-	else \
-		mkdir -p "$(OUT_ROOT)/deb" && cp -f "$(DEB_SRC_DIR)"/*.deb "$(OUT_ROOT)/deb/" 2>/dev/null || true; \
-	fi
+	@if [ -z "$(PLUGIN_DIR)" ]; then echo "unknown plugin: $(PLUGIN)" >&2; exit 1; fi
+	@$(MAKE) -C "$(PLUGIN_DIR)" deb MODE="$(MODE)" PACKAGER_NAME="$(PACKAGER_NAME)" ODIR="$(ODIR)" MIX="$(MIX)"
 
 pacman:
-	@bash $(TOOLS)/plugin-builder.sh package-pacman $(PLUGIN) "$(PACKAGER_NAME)"
-	@if [ "$(MIX)" = "1" ]; then \
-		mkdir -p "$(OUT_ROOT)" && cp -f "$(PAC_SRC_DIR)"/*.pkg.tar.* "$(OUT_ROOT)/" 2>/dev/null || true; \
-	else \
-		mkdir -p "$(OUT_ROOT)/pacman" && cp -f "$(PAC_SRC_DIR)"/*.pkg.tar.* "$(OUT_ROOT)/pacman/" 2>/dev/null || true; \
-	fi
+	@if [ -z "$(PLUGIN_DIR)" ]; then echo "unknown plugin: $(PLUGIN)" >&2; exit 1; fi
+	@$(MAKE) -C "$(PLUGIN_DIR)" pacman MODE="$(MODE)" PACKAGER_NAME="$(PACKAGER_NAME)" ODIR="$(ODIR)" MIX="$(MIX)"
 
-all: fetch stage deb pacman
+all:
+	@if [ -z "$(PLUGIN_DIR)" ]; then echo "unknown plugin: $(PLUGIN)" >&2; exit 1; fi
+	@$(MAKE) -C "$(PLUGIN_DIR)" all MODE="$(MODE)" PACKAGER_NAME="$(PACKAGER_NAME)" ODIR="$(ODIR)" MIX="$(MIX)"
 
-matrix:
-	@echo "No matrix target yet (plugins are shipped separately)."
+batch:
+	@for dir in $(PLUGIN_DIRS); do \
+		$(MAKE) -C "$$dir" all MODE="$(MODE)" PACKAGER_NAME="$(PACKAGER_NAME)" ODIR="$(ODIR)" MIX="$(MIX)"; \
+	done
 
 clean:
-	rm -rf .work staging packaging/deb packaging/pacman
-	@echo "Clean complete"
+	@for dir in $(PLUGIN_DIRS); do \
+		$(MAKE) -C "$$dir" clean; \
+	done
