@@ -17,6 +17,11 @@ Recommended default for Termux:
 
 This mode is more deterministic and easier to rollback.
 
+## Version fallback
+
+If a plugin's `package.json` version is invalid, the build falls back to the latest
+GitHub release tag (git tags) from the plugin repository.
+
 ## Current recommended oauth candidates
 
 - `gustavodiasdev/opencode-qwencode-auth`
