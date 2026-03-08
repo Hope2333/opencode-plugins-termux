@@ -18,7 +18,7 @@ ensure_dir "$STAGED_DIR"
 (
   cd "$REPO_DIR"
   tar --exclude='.git' --exclude='.github' --exclude='docs' --exclude='doc' \
-      --exclude='test' --exclude='tests' --exclude='benchmarks' --exclude='node_modules' \
+      --exclude='test' --exclude='tests' --exclude='benchmarks' \
       -cf - .
 ) | (
   cd "$STAGED_DIR"

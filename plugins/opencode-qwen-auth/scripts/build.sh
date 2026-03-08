@@ -50,3 +50,6 @@ fi
 log "running tsc build"
 _ensure_tsc
 (cd "$REPO_DIR" && _run_tsc)
+
+log "pruning to production dependencies for packaged runtime"
+(cd "$REPO_DIR" && npm prune --omit=dev)
