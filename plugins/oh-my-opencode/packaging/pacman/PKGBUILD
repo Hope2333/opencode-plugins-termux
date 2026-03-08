@@ -1,4 +1,4 @@
-pkgname=opencode-plugin-omo
+pkgname=oh-my-opencode
 pkgver=0.0.0
 pkgrel=1
 pkgdesc='OpenCode plugin (oh-my-opencode)'
@@ -7,6 +7,9 @@ url='https://github.com/code-yeongyu/oh-my-opencode'
 license=('MIT')
 options=('!strip' '!debug')
 install=opencode-plugin.install
+provides=('opencode-plugin-omo')
+conflicts=('opencode-plugin-omo')
+replaces=('opencode-plugin-omo')
 
 depends=('opencode')
 makedepends=()
@@ -30,4 +33,10 @@ build() {
 package() {
   mkdir -p "$pkgdir${_prefix}/lib/opencode/plugins/${_plugin_name}"
   cp -a "${_staged_prefix}/." "$pkgdir${_prefix}/lib/opencode/plugins/${_plugin_name}/"
+  install -Dm755 /dev/stdin "$pkgdir${_prefix}/bin/oh-my-opencode" <<'EOF'
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+exec /data/data/com.termux/files/usr/bin/bun \
+  /data/data/com.termux/files/usr/lib/opencode/plugins/oh-my-opencode/dist/cli/index.js "$@"
+EOF
 }

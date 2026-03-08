@@ -17,6 +17,7 @@ PAC_OUT_DIR="${PLUGIN_PAC_DIR:-$PACKING_DIR/pacman}"
 PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
 PACKAGER_NAME="${PACKAGER_NAME:-Hope2333(幽零小喵) <u0catmiao@proton.me>}"
 PKGREL="${PKGREL:-1}"
+PLUGIN_PACKAGE_NAME="${PLUGIN_PACKAGE_NAME:-opencode-plugin-$PLUGIN_KEY}"
 
 log() {
   printf '[plugin:%s] %s\n' "$PLUGIN_KEY" "$*"

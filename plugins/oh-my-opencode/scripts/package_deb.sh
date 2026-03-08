@@ -15,20 +15,33 @@ need dpkg-deb
 VERSION="$(plugin_version)"
 OUT_ROOT="$WORK/pkg-deb-$PLUGIN_KEY"
 OUT_PKG="$OUT_ROOT$PREFIX/lib/opencode/plugins/$PLUGIN_NAME"
+OUT_BIN="$OUT_ROOT$PREFIX/bin"
 
 rm -rf "$OUT_ROOT"
 ensure_dir "$OUT_PKG"
+ensure_dir "$OUT_BIN"
 ensure_dir "$OUT_ROOT/DEBIAN"
 chmod 755 "$OUT_ROOT" "$OUT_ROOT/DEBIAN"
 
 cp -a "$STAGED_DIR/." "$OUT_PKG/"
 
+cat >"$OUT_BIN/oh-my-opencode" <<'EOF'
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+exec /data/data/com.termux/files/usr/bin/bun \
+  /data/data/com.termux/files/usr/lib/opencode/plugins/oh-my-opencode/dist/cli/index.js "$@"
+EOF
+chmod 755 "$OUT_BIN/oh-my-opencode"
+
 cat >"$OUT_ROOT/DEBIAN/control" <<EOF
-Package: opencode-plugin-${PLUGIN_KEY}
+Package: ${PLUGIN_PACKAGE_NAME}
 Version: ${VERSION}
 Architecture: all
 Maintainer: ${PACKAGER_NAME}
 Depends: opencode
+Provides: opencode-plugin-${PLUGIN_KEY}
+Conflicts: opencode-plugin-${PLUGIN_KEY}
+Replaces: opencode-plugin-${PLUGIN_KEY}
 Description: OpenCode plugin package (${PLUGIN_NAME})
 EOF
 
@@ -55,9 +68,9 @@ POSTRM
 chmod 755 "$OUT_ROOT/DEBIAN/postrm"
 
 ensure_dir "$DEB_OUT_DIR"
-dpkg-deb --build "$OUT_ROOT" "$DEB_OUT_DIR/opencode-plugin-${PLUGIN_KEY}_${VERSION}_all.deb" >/dev/null
+dpkg-deb --build "$OUT_ROOT" "$DEB_OUT_DIR/${PLUGIN_PACKAGE_NAME}_${VERSION}_all.deb" >/dev/null
 
 ensure_dir "$DEBUG_DIR"
-cp -f "$DEB_OUT_DIR/opencode-plugin-${PLUGIN_KEY}_${VERSION}_all.deb" "$DEBUG_DIR/" 2>/dev/null || true
+cp -f "$DEB_OUT_DIR/${PLUGIN_PACKAGE_NAME}_${VERSION}_all.deb" "$DEBUG_DIR/" 2>/dev/null || true
 
-echo "$DEB_OUT_DIR/opencode-plugin-${PLUGIN_KEY}_${VERSION}_all.deb"
+echo "$DEB_OUT_DIR/${PLUGIN_PACKAGE_NAME}_${VERSION}_all.deb"
