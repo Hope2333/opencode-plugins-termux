@@ -12,6 +12,14 @@ This project packages plugins separately from core `opencode-termux` to improve 
   - `omo` (`code-yeongyu/oh-my-opencode`)
   - `qwen-oauth-gd` (`gustavodiasdev/opencode-qwencode-auth`)
   - `qwen-oauth-fox` (`foxswat/opencode-qwen-auth`)
+  - `websearch-cited` (`ghoulr/opencode-websearch-cited`)
+  - `rules` (`frap129/opencode-rules`)
+  - `envsitter-guard` (`boxpositron/envsitter-guard`)
+  - `snippets` (`JosXa/opencode-snippets`)
+  - `openspec` (`Octane0411/opencode-plugin-openspec`)
+  - `mystatus` (`vbgate/opencode-mystatus`)
+  - `handoff` (`joshuadavidthomas/opencode-handoff`)
+  - `model-announcer` (`ramarivera/opencode-model-announcer`)
 
 ## Build examples
 
@@ -20,6 +28,14 @@ make list
 make all PLUGIN=omo MODE=source
 make all PLUGIN=qwen-oauth-gd MODE=source
 make all PLUGIN=opencode-qwen-auth MODE=source
+make all PLUGIN=websearch-cited MODE=source
+make all PLUGIN=rules MODE=source
+make all PLUGIN=envsitter-guard MODE=source
+make all PLUGIN=snippets MODE=source
+make all PLUGIN=openspec MODE=source
+make all PLUGIN=mystatus MODE=source
+make all PLUGIN=handoff MODE=source
+make all PLUGIN=model-announcer MODE=source
 make all PLUGIN=example MODE=source
 ```
 
@@ -30,12 +46,27 @@ Each plugin has its own independent packaging subproject under `plugins/`:
 - `plugins/oh-my-opencode/`
 - `plugins/opencode-qwencode-auth/`
 - `plugins/opencode-qwen-auth/`
+- `plugins/opencode-websearch-cited/`
+- `plugins/opencode-rules/`
+- `plugins/envsitter-guard/`
+- `plugins/opencode-snippets/`
+- `plugins/opencode-plugin-openspec/`
+- `plugins/opencode-mystatus/`
+- `plugins/opencode-handoff/`
+- `plugins/opencode-model-announcer/`
 - `plugins/example/` (template)
 
 Router behavior:
 
 - top-level Makefile only delegates into each plugin subproject
 - each plugin subproject owns fetch/build/stage/package steps
+
+Termux CLI note:
+
+- If a plugin has a validated CLI surface, the package may install a wrapper into
+  `$PREFIX/bin/` (`/data/data/com.termux/files/usr/bin/`).
+- `oh-my-opencode` is a special-case package name and installs as `oh-my-opencode`, not
+  `opencode-plugin-omo`.
 
 Legacy note:
 

@@ -20,6 +20,62 @@
       "repo": "https://github.com/foxswat/opencode-qwen-auth.git",
       "entry": "index.js",
       "mode": "source"
+    },
+    "websearch-cited": {
+      "name": "opencode-websearch-cited",
+      "dir": "plugins/opencode-websearch-cited",
+      "repo": "https://github.com/ghoulr/opencode-websearch-cited.git",
+      "entry": "index.js",
+      "mode": "source"
+    },
+    "rules": {
+      "name": "opencode-rules",
+      "dir": "plugins/opencode-rules",
+      "repo": "https://github.com/frap129/opencode-rules.git",
+      "entry": "index.js",
+      "mode": "source"
+    },
+    "envsitter-guard": {
+      "name": "envsitter-guard",
+      "dir": "plugins/envsitter-guard",
+      "repo": "https://github.com/boxpositron/envsitter-guard.git",
+      "entry": "index.js",
+      "mode": "source"
+    },
+    "snippets": {
+      "name": "opencode-snippets",
+      "dir": "plugins/opencode-snippets",
+      "repo": "https://github.com/JosXa/opencode-snippets.git",
+      "entry": "index.js",
+      "mode": "source"
+    },
+    "openspec": {
+      "name": "opencode-plugin-openspec",
+      "dir": "plugins/opencode-plugin-openspec",
+      "repo": "https://github.com/Octane0411/opencode-plugin-openspec.git",
+      "entry": "index.js",
+      "mode": "source"
+    },
+    "mystatus": {
+      "name": "opencode-mystatus",
+      "dir": "plugins/opencode-mystatus",
+      "repo": "https://github.com/vbgate/opencode-mystatus.git",
+      "entry": "index.js",
+      "mode": "source"
+    },
+    "handoff": {
+      "name": "opencode-handoff",
+      "dir": "plugins/opencode-handoff",
+      "repo": "https://github.com/joshuadavidthomas/opencode-handoff.git",
+      "entry": "index.js",
+      "mode": "source"
+    },
+    "model-announcer": {
+      "name": "opencode-model-announcer",
+      "dir": "plugins/opencode-model-announcer",
+      "repo": "https://github.com/ramarivera/opencode-model-announcer.git",
+      "entry": "index.js",
+      "mode": "source"
     }
   }
 }
