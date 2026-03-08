@@ -1,0 +1,19 @@
+pkgname=opencode-plugin-snippets
+pkgver=0.0.0
+pkgrel=1
+pkgdesc='OpenCode plugin (opencode-snippets)'
+arch=('any')
+url='https://github.com/JosXa/opencode-snippets'
+license=('MIT')
+options=('!strip' '!debug')
+install=opencode-plugin.install
+depends=('opencode')
+makedepends=()
+source=()
+sha256sums=()
+_prefix="${PREFIX:-/data/data/com.termux/files/usr}"
+_staged_prefix="${STAGED_PREFIX:-}"
+_plugin_name="${PLUGIN_NAME:-opencode-snippets}"
+prepare() { [[ -n "${_staged_prefix}" ]] || { error "missing STAGED_PREFIX"; return 1; }; [[ -d "${_staged_prefix}" ]] || { error "missing staged dir: ${_staged_prefix}"; return 1; }; }
+build() { true; }
+package() { mkdir -p "$pkgdir${_prefix}/lib/opencode/plugins/${_plugin_name}"; cp -a "${_staged_prefix}/." "$pkgdir${_prefix}/lib/opencode/plugins/${_plugin_name}/"; }
