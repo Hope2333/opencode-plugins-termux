@@ -30,4 +30,10 @@ build() {
 package() {
   mkdir -p "$pkgdir${_prefix}/lib/opencode/plugins/${_plugin_name}"
   cp -a "${_staged_prefix}/." "$pkgdir${_prefix}/lib/opencode/plugins/${_plugin_name}/"
+  install -Dm755 /dev/stdin "$pkgdir${_prefix}/bin/opencode-qwen-auth" <<'EOF'
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+exec /data/data/com.termux/files/usr/bin/node \
+  /data/data/com.termux/files/usr/lib/opencode/plugins/opencode-qwen-auth/dist/src/cli/install.js "$@"
+EOF
 }

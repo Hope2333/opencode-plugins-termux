@@ -15,13 +15,23 @@ need dpkg-deb
 VERSION="$(plugin_version)"
 OUT_ROOT="$WORK/pkg-deb-$PLUGIN_KEY"
 OUT_PKG="$OUT_ROOT$PREFIX/lib/opencode/plugins/$PLUGIN_NAME"
+OUT_BIN="$OUT_ROOT$PREFIX/bin"
 
 rm -rf "$OUT_ROOT"
 ensure_dir "$OUT_PKG"
+ensure_dir "$OUT_BIN"
 ensure_dir "$OUT_ROOT/DEBIAN"
 chmod 755 "$OUT_ROOT" "$OUT_ROOT/DEBIAN"
 
 cp -a "$STAGED_DIR/." "$OUT_PKG/"
+
+cat >"$OUT_BIN/opencode-qwen-auth" <<'EOF'
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+exec /data/data/com.termux/files/usr/bin/node \
+  /data/data/com.termux/files/usr/lib/opencode/plugins/opencode-qwen-auth/dist/src/cli/install.js "$@"
+EOF
+chmod 755 "$OUT_BIN/opencode-qwen-auth"
 
 cat >"$OUT_ROOT/DEBIAN/control" <<EOF
 Package: opencode-plugin-${PLUGIN_KEY}
